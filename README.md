@@ -37,8 +37,6 @@ and tools it showcases are separate projects.
 
 | Project | Focus | Explore |
 | --- | --- | --- |
-| **GLB Insight — Analyzer** | Used by my team at work to check 3D model geometry, textures and file size before Unreal Engine import, with exportable PDF reports. | [Source code](https://github.com/manojpoudel9256/GLBAnalyzer) |
-| **GLB Forge — Optimizer** | Mesh simplification and texture downscaling for AI-generated models (typically ~1M → ~100k triangles, ~20 MB → 4–5 MB) with a before/after viewer. | [Source code](https://github.com/manojpoudel9256/GLBOptimizer) |
 | **Everest Travel Experience** | A personal concept: a bilingual marketing site for Himalayan expeditions. | [Live website](https://travel-site-delta-five.vercel.app/) |
 | **Budget Tracker / 家計簿** | A calm, bilingual budget book for life in Japan: on-device receipt and salary-slip scanning (Tesseract.js, PDF.js, optional Gemini), a budget assistant whose numbers are computed on-device, installable and offline; rebuilt from my college PHP version and in weekly use. | [Live app](https://budget-tracker-v2-gamma.vercel.app/) |
 | **Salary Tracker App** | Bilingual salary and remittance tracker for working in Japan: payslip/receipt scanning with Gemini, an AI money assistant whose numbers are computed on-device (100+ tests), installable and offline; in daily use by me and a friend. | [Live app](https://salary-tracker-v3-six.vercel.app/) |

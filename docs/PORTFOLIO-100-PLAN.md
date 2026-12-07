@@ -122,13 +122,12 @@ Optionally add a wireframe overlay toggle on hover to show topology.
 Remove the "AI-styled previews" disclaimer.
 **Verify:** Every card image visibly matches what the 3D inspector shows.
 
-### Step 9 — Optimise the GLB files with GLB Forge ⏭️ skipped (Manoj)
+### Step 9 — Optimise the GLB files ⏭️ skipped (Manoj)
 **Problem:** (box/cage removed in Step 8) Truck = 7.7 MB with 45 textures for 7,876 triangles.
-Heavy downloads, and it undercuts the GLB optimisation tool shown on the same page.
-**Fix:** Run the models through GLB Forge / glTF-Transform. Resize textures (≤1024 or
+Heavy downloads.
+**Fix:** Run the models through glTF-Transform. Resize textures (≤1024 or
 2048 for the truck), apply WebP/KTX2 texture compression, and meshopt where it's safe.
-Update the triangle/size numbers in `models.json`. Add a small "Optimised with GLB Forge:
-7.7 MB → x MB" note, which turns this into proof that the tool works.
+Update the triangle/size numbers in `models.json`.
 **Verify:** Models look the same in the inspector. Sizes drop by at least 60%.
 
 ### Step 10 — Case-study depth for each project ✅

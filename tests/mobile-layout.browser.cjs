@@ -10,7 +10,6 @@ const base = process.env.QA_URL || 'http://127.0.0.1:4173/';
 const sections = [
   ['01-hero','#home'], ['02-selected-work','#work'],
   ['03-finance','.pw-app'], ['04-salary','.pw-app:nth-of-type(3)'],
-  ['05-glb-analyzer','.pw-tool'], ['06-glb-optimizer','.pw-tool:last-child'],
   ['07-unreal','#unreal-projects'], ['08-warehouse','.ue-card:last-child'],
   ['08b-blender','#blender-work'], ['08c-robot-arm','.bw-card:nth-child(2)'],
   ['09-about','#about-me'], ['10-experience','.xp-item'],

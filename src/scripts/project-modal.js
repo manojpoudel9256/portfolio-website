@@ -180,58 +180,6 @@ const PROJECTS = {
                 ["Vercel", "GitHub からの自動デプロイによるホスティングです。"]
             ]
         }
-    },
-    glbAnalyzer: {
-        img: "assets/images/projects/glb-analyzer.webp", cover: true, fullImg: true, type: "website", repo: true,
-        live: "https://github.com/manojpoudel9256/GLBAnalyzer",
-        en: {
-            cs: ["My team lead needed a fast, reliable way to check a 3D model's polygon counts, texture sizes and file size before it went into production.", "Built a browser tool that reads any .glb file and reports triangles, textures and data size per object, with a one-click PDF report for the team.", "Now used by my team lead and team to check models before they go into Unreal Engine."],
-            title: "GLB Insight",
-            desc: "An internal tool I built at work after my team lead needed a fast, reliable way to see the full technical breakdown of any 3D model before it went into production. Drop in a .glb file and it instantly reports the polygon (triangle) counts, texture sizes and total data size, with a per-object breakdown — and it exports a complete PDF report you can hand to the team. I designed it around the .glb format on purpose: a single .glb carries the model's complete meshes and original-quality textures and is the cleanest format to import into Unreal Engine, so the tool analyses the exact asset that ships. It became part of our team's everyday workflow and my lead personally thanked me for it. Run it locally in minutes: clone the repo, npm install, then start it and open the tool in your browser.",
-            stack: [
-                ["JavaScript (ES modules)", "Parses the .glb / glTF binary to pull out meshes, textures and buffers, then computes the stats."],
-                ["Node.js", "Runs the analysis pipeline and the small local tool server."],
-                ["glTF (Khronos)", "The 3D asset format it inspects — geometry, materials and embedded textures."],
-                ["Three.js", "Renders the optional in-browser 3D preview of the loaded model."]
-            ]
-        },
-        ja: {
-            cs: ["チームリーダーから、本番投入前に3Dモデルのポリゴン数・テクスチャサイズ・ファイルサイズを素早く正確に確認できる方法が欲しいと依頼されました。", ".glb ファイルを読み込み、オブジェクトごとに三角形数・テクスチャ・データサイズを表示し、ワンクリックで PDF レポートを書き出せるブラウザツールを開発しました。", "現在、チームリーダーとチームが Unreal Engine に取り込む前のモデル確認に使っています。"],
-            title: "GLB モデル解析ツール",
-            desc: "社内で私が開発したツールです。チームリーダーから「本番で使う前に、3Dモデルの詳細（ポリゴン数やテクスチャサイズ）を素早く正確に把握できるツールが欲しい」と依頼を受けて制作しました。.glb ファイルをドロップすると、ポリゴン（三角形）数・テクスチャサイズ・データサイズを即座に表示し、オブジェクト別の内訳まで確認できます。さらに、すべての詳細をまとめた PDF レポートを書き出してチームに共有できます。あえて .glb 形式に対応させたのは、1つの .glb にモデルのメッシュとオリジナル品質のテクスチャがすべて含まれ、Unreal Engine への取り込みに最適な形式だからです。実際に取り込むアセットそのものを解析できます。このツールはチームの日常業務に組み込まれ、リーダーからも直接感謝されました。ローカル実行も簡単で、リポジトリをクローンして npm install し、起動してブラウザで開くだけです。",
-            stack: [
-                ["JavaScript（ESモジュール）", ".glb / glTF バイナリを解析し、メッシュ・テクスチャ・バッファを抽出して統計を算出します。"],
-                ["Node.js", "解析パイプラインとローカルのツールサーバーを実行します。"],
-                ["glTF（Khronos）", "解析対象の3Dアセット形式。ジオメトリ・マテリアル・テクスチャを含みます。"],
-                ["Three.js", "読み込んだモデルのブラウザ内3Dプレビューを描画します。"]
-            ]
-        }
-    },
-    glbForge: {
-        img: "assets/images/projects/glb-optimizer.webp?v=3", cover: true, fullImg: true, type: "website", repo: true,
-        live: "https://github.com/manojpoudel9256/GLBOptimizer",
-        en: {
-            cs: ["For very complex objects, our team generates 3D models with Meshy AI. They often come out extremely dense — around a million triangles and ~20 MB — which makes Unreal Engine hang or crash on import.", "Built GLB Forge to simplify meshes and downscale textures locally in the browser, with a before/after 3D viewer to confirm the model still looks right.", "Typical results on our AI-generated models: about 1M → 100k triangles and ~20 MB → 4–5 MB, so they import cleanly and run smoothly in Unreal Engine."],
-            title: "GLB Forge",
-            desc: "A companion tool I created at work to solve a real production problem: when a 3D model's polygon count is too high, importing it into Unreal Engine — or any real-time 3D / simulation environment — can hang on load or crash the whole scene. I built GLB Forge to fix that by cutting the polygon count and downscaling the model's textures, so heavy assets import cleanly and run smoothly — all 100% locally in the browser, with nothing uploaded. A built-in before/after 3D viewer (Preview, Inspect, split-screen Compare and Mesh-Density modes) lets you confirm the model still looks right after optimization, and it strips UE5-incompatible extensions for clean imports. Together with GLB Insight, it's an internal tool our team relies on, built end-to-end by me. Setup is quick: with Node 18+, run npm install once, then npm start and open http://localhost:3000.",
-            stack: [
-                ["Node.js", "Runs the local server and the whole optimization pipeline — no framework, no uploads."],
-                ["Three.js (r165)", "Powers the built-in 3D viewer: Preview, Inspect, Compare and Mesh-Density modes."],
-                ["glTF-Transform + meshoptimizer", "Simplify meshes, resample animations and remove UE5-incompatible extensions."],
-                ["sharp", "Downscales and re-encodes textures to shrink the final file."]
-            ]
-        },
-        ja: {
-            cs: ["形状が非常に複雑なモデルは、チームで Meshy AI を使って生成しています。生成モデルは約100万ポリゴン・約20MBと非常に重くなることが多く、Unreal Engine への取り込み時にフリーズやクラッシュの原因になっていました。", "メッシュの簡略化とテクスチャ縮小をブラウザ内でローカル処理し、before/after の3Dビューアで見た目を確認できる GLB Forge を開発しました。", "AI生成モデルでの目安は、約100万 → 10万ポリゴン、約20MB → 4〜5MB。Unreal Engine にスムーズに取り込めて、動作も軽くなりました。"],
-            title: "GLB モデル最適化ツール",
-            desc: "社内で私が開発した、GLB Insight と対になるツールです。3Dモデルのポリゴン数が多すぎると、Unreal Engine やその他のリアルタイム3D・シミュレーション環境に取り込む際に、読み込みが止まったりシーン全体がクラッシュしたりすることがあります。GLB Forge はこの課題を解決するために制作しました。ポリゴン数を削減し、テクスチャを縮小することで、重いアセットでもクリーンに取り込め、動作も軽くなります。処理はすべてブラウザ上（localhost）で完結し、ファイルはアップロードされません。Preview・Inspect・分割表示の Compare・Mesh Density を備えた圧縮前後の3Dビューアで、最適化後もモデルが正しく見えるか確認でき、UE5非対応の拡張も除去します。GLB Insight とともにチームが実際に使う社内ツールで、すべて私が制作しました。セットアップも手軽で、Node 18以上で npm install を行い、npm start して http://localhost:3000 を開くだけです。",
-            stack: [
-                ["Node.js", "ローカルサーバーと最適化パイプライン全体を実行します（フレームワーク不使用・アップロードなし）。"],
-                ["Three.js（r165）", "Preview・Inspect・Compare・Mesh Density モードを備えた内蔵3Dビューアを実現します。"],
-                ["glTF-Transform + meshoptimizer", "メッシュの簡略化、アニメーションのリサンプリング、UE5非対応拡張の除去を担当します。"],
-                ["sharp", "テクスチャを縮小・再エンコードして最終ファイルを軽量化します。"]
-            ]
-        }
     }
 };
 

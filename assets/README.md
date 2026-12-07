@@ -38,8 +38,6 @@ Icon URLs include a version query so the previous icon is not reused from cache.
 - `images/projects/everest-travel.webp`
 - `images/projects/personal-finance-app.webp`
 - `images/projects/salary-tracker.webp`
-- `images/projects/glb-analyzer.webp`
-- `images/projects/glb-optimizer.webp`
 - `images/projects/unreal-engine/darts-game.webp`
 - `images/projects/unreal-engine/warehouse-simulation.webp`
 
@@ -57,9 +55,3 @@ The [Blender gallery](../docs/BLENDER-WORK.md) uses responsive previews from
 | `education/hokkaido-japanese-language-academy.webp` | `hokkaido-japanese-language-academy-previous.webp` |
 | `budget.webp` | `budget-legacy.webp` |
 | `travel.webp` | `travel-legacy.webp` |
-| `glbanalyzer.webp` | `glb-analyzer-legacy.webp` |
-| `glboptimizer.webp` | `glb-optimizer-legacy.webp` |
-| `GLB_Analyzer.png` | `glb-analyzer-v1.png` |
-| `GLBAnalyzer2.png` | `glb-analyzer-v2.png` |
-| `Glb_Optimizer.png` | `glb-optimizer-v1.png` |
-| `GLBOptimizer2.png` | `glb-optimizer-v2.png` |
