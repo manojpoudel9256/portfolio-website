@@ -8,9 +8,6 @@
 }
 
 .work,
-.unreal-work,
-.blender-work,
-.bi-dialog,
 .menu-overlay,
 .about-me-section,
 .future-goals,
@@ -39,7 +36,7 @@
     --card-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 12px 32px rgba(28, 25, 23, 0.06);
 }
 
-html[data-theme="dark"] :is(.work, .unreal-work, .blender-work, .bi-dialog, .menu-overlay, .about-me-section, .future-goals, .footer, .proj-modal) {
+html[data-theme="dark"] :is(.work, .menu-overlay, .about-me-section, .future-goals, .footer, .proj-modal) {
     --bg: #0c0a09;
     --surface: #141210;
     --elevated: #1c1917;
@@ -107,8 +104,6 @@ html[data-theme="dark"] :is(.work, .unreal-work, .blender-work, .bi-dialog, .men
     -webkit-mask: var(--project-mark) center / contain no-repeat;
     mask: var(--project-mark) center / contain no-repeat;
 }
-.project-heading-mark--unreal { --project-mark: url("assets/logos/unrealengine.svg"); }
-.project-heading-mark--blender { --project-mark: url("assets/logos/blender.svg"); }
 @media (max-width: 768px) {
     .project-title-row { gap: 12px; }
     .project-heading-mark { margin-top: 0; }
@@ -317,16 +312,16 @@ html[data-theme="dark"] .lang-cred {
 }
 
 /* Buttons and selected controls: solid ink (ivory in dark mode). */
-:is(.work, .unreal-work, .blender-work, .bi-dialog, .menu-overlay, .about-me-section, .future-goals, .footer, .proj-modal)
+:is(.work, .menu-overlay, .about-me-section, .future-goals, .footer, .proj-modal)
     :is(.pw-fbtn.active, .pw-viewall:hover, .proj-live, .cf-submit, .cf-topic.active, .ue-toggle:hover) {
     background: var(--accent-fill);
     color: var(--accent-ink);
 }
 
 /* Gold as jewellery: small rules, markers and score bars. */
-:is(.work, .unreal-work, .blender-work, .bi-dialog, .menu-overlay, .about-me-section, .future-goals, .footer, .proj-modal)
+:is(.work, .menu-overlay, .about-me-section, .future-goals, .footer, .proj-modal)
     :is(.cl-dot, .lc-rule, .lc-bar-fill),
-:is(.work, .unreal-work, .blender-work, .about-me-section, .future-goals, .footer) .section-title::after,
+:is(.work, .about-me-section, .future-goals, .footer) .section-title::after,
 .about-me-section .xp-phases li::after,
 .about-me-section .cert-kicker::after {
     background: var(--gold-fill);
@@ -447,9 +442,6 @@ html[lang="ja"] .about-chapter .about-chapter-title { font-style: normal; letter
     html.marks-armed .project-heading-mark:not(.is-in) { opacity: 0; transform: scale(.45) rotate(-14deg); }
     .project-heading-mark.is-in { animation: sec-mark-in 720ms cubic-bezier(.3, 0, .2, 1) both; }
     .project-heading-mark.is-in .mi { --d: 260ms; }
-    /* brand logos (Unreal, Blender): one turn after the tile lands */
-    .project-heading-mark--unreal.is-in::before,
-    .project-heading-mark--blender.is-in::before { animation: sec-logo-turn 900ms 300ms cubic-bezier(.65, 0, .35, 1) both; }
     /* menu-icon motions, played once */
     .project-heading-mark.is-in .mi-case   { animation: mi-hop 1000ms var(--d) cubic-bezier(.3, 0, .2, 1) both; }
     .project-heading-mark.is-in .mi-handle { animation: mi-hop-lag 1000ms calc(var(--d) + 70ms) cubic-bezier(.3, 0, .2, 1) both; }
@@ -476,7 +468,6 @@ html[lang="ja"] .about-chapter .about-chapter-title { font-style: normal; letter
     78%  { transform: scale(.97) rotate(-1deg); }
     100% { opacity: 1; transform: none; }
 }
-@keyframes sec-logo-turn { from { transform: rotate(-180deg) scale(.6); } to { transform: none; } }
 @keyframes sec-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes sec-rise { 0% { opacity: 0; transform: translateY(5px) scale(.6); } 100% { opacity: 1; transform: none; } }
 @keyframes sec-wave { 0%, 100% { transform: none; } 30% { transform: scaleX(.6); } 60% { transform: scaleX(1.15); } }

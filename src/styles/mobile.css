@@ -94,17 +94,6 @@
         border-top: 1px solid var(--hairline);
         font-size: 14px;
     }
-    .ue-heading { margin-bottom: 20px; }
-    .ue-note { margin-top: 18px; font-size: 14px; line-height: 1.5; }
-    .ue-note svg { flex: none; }
-    .ue-card { border-radius: 22px; }
-    .ue-body { padding: 16px 10px 10px; }
-    .ue-meta { font-size: 11px; letter-spacing: .04em; gap: 8px; flex-wrap: wrap; }
-    .ue-name { font-size: var(--m-card-title); line-height: 1.25; }
-    .ue-desc { margin: 10px 0 16px; font-size: var(--m-body); line-height: 1.55; }
-    .ue-footer { gap: 12px; padding-top: 16px; }
-    .ue-tech, .ue-toggle, .ue-full { font-size: 14px; }
-    .ue-full { padding-block: 8px; line-height: 1.5; }
 
     .about-me-header { margin-bottom: 28px; }
     .about-me-header h2 { margin-bottom: 14px; }
@@ -268,7 +257,6 @@
         .lc-name { font-size: 19px; }
         .lc-tile { padding: 12px; }
         .lc-tval { font-size: 15px; }
-        .ue-footer { align-items: stretch; flex-direction: column; }
-        .cred-actions { align-items: stretch; flex-direction: column; }
+            .cred-actions { align-items: stretch; flex-direction: column; }
     }
 }

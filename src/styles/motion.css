@@ -112,16 +112,6 @@
     animation: popupIn var(--dur-base) var(--ease-out);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .bi-dialog[open] {
-        animation: popupIn var(--dur-base) var(--ease-out);
-    }
-
-    .bi-dialog[open]::backdrop {
-        animation: backdropIn var(--dur-base) var(--ease-out);
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .np-indicator,
     .proj-modal,

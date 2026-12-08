@@ -19,8 +19,7 @@
 
 ## Overview
 
-This is the source for my personal portfolio: a collection of web applications,
-3D asset tools, and Unreal Engine projects, alongside my professional experience,
+This is the source for my personal portfolio: a collection of web applications, alongside my professional experience,
 education, and certifications.
 
 The site brings those different disciplines into one consistent experience.
@@ -40,16 +39,12 @@ and tools it showcases are separate projects.
 | **Everest Travel Experience** | A personal concept: a bilingual marketing site for Himalayan expeditions. | [Live website](https://travel-site-delta-five.vercel.app/) |
 | **Budget Tracker / 家計簿** | A calm, bilingual budget book for life in Japan: on-device receipt and salary-slip scanning (Tesseract.js, PDF.js, optional Gemini), a budget assistant whose numbers are computed on-device, installable and offline; rebuilt from my college PHP version and in weekly use. | [Live app](https://budget-tracker-v2-gamma.vercel.app/) |
 | **Salary Tracker App** | Bilingual salary and remittance tracker for working in Japan: payslip/receipt scanning with Gemini, an AI money assistant whose numbers are computed on-device (100+ tests), installable and offline; in daily use by me and a friend. | [Live app](https://salary-tracker-v3-six.vercel.app/) |
-| **Darts Game** | A third-person Unreal Engine game exploring aiming, scoring, and player interaction. | [Full video](https://www.linkedin.com/posts/manojpoudel0429_unrealengine-ue5-gamedev-activity-7488763663969865729-xFQf) |
-| **Warehouse Simulation** | An Unreal Engine simulation featuring conveyors, storage racks, and robotic equipment. | [Full video](https://www.linkedin.com/posts/manojpoudel0429_unrealengine-ue5-digitaltwin-activity-7505517491381489664-4iHa) |
 
 ## Experience and design
 
 - **English and Japanese:** translated interface and project descriptions, with a saved language preference.
 - **Light and dark themes:** coordinated surfaces, typography, and accents, with a saved theme preference.
 - **Dedicated phone layouts:** a mobile type scale, compact cards, a 2 × 2 certification grid, 44px touch targets, and a navigation drawer with animated section icons.
-- **On-demand video:** short 1080p Unreal Engine previews load after interaction. Touch phones use optimized MP4; desktop retains WebM-first playback with an MP4 fallback.
-- **Blender Work:** an original, animated GLB robot arm with an AI-styled WebP preview and an on-demand Three.js inspector. Orbit, zoom, pan, switch lighting, view wireframes, and inspect measured geometry and file statistics.
 - **Project and photo viewers:** each project explains the problem, what I did and the result; dialogs trap focus, return it on close and always open at the top.
 - **Considered motion:** no opening animation (the hero appears as soon as the page loads), a short hero entrance, scroll reveals, and full reduced-motion handling.
 - **Accessible:** keyboard-operable cards and dialogs, a skip link, visible focus for keyboard users only, and AA colour contrast in both themes.
@@ -107,30 +102,25 @@ http://localhost:4173/?theme=light
 ├── build.mjs                  # Builds dist/: expands src/index.html, copies static files
 ├── src/                       # Page source (stitched into one index.html at build time)
 │   ├── index.html             # Page template: <head>, layout and @include markers
-│   ├── partials/              # top-nav, mobile-menu, project-modal, blender-inspector
-│   │   └── sections/          # home, work, unreal-projects, blender-work, about-me,
-│   │                          # future-goals, contact
+│   ├── partials/              # top-nav, mobile-menu, project-modal
+│   │   └── sections/          # home, work, about-me, future-goals, contact
 │   ├── styles/                # Inlined CSS: golden-theme, mobile, mobile-menu
 │   │   └── base/              # Foundation, navigation, hero, work, about, credentials,
 │   │                          # education, contact/footer, responsive
 │   └── scripts/               # Inlined JS: theme-init, page, project-modal (project
 │                              # data), image-viewer, i18n (EN/JA), clock, scroll, motion
 ├── mobile-menu.js             # Mobile navigation drawer: focus and scroll handling
-├── unreal-projects.css / .js  # Unreal Engine cards and media lifecycle
-├── blender-work.css / .js     # Blender gallery, translations, and inspector dialog
-├── blender-viewer.js          # Lazy-loaded Three.js renderer and resource cleanup
 ├── future-goals.css           # Future Goals section
 ├── manifest.json              # App metadata and home-screen icons
 ├── vercel.json / .vercelignore# Build + cache headers; files kept out of the deployment
 ├── robots.txt / sitemap.xml   # Search-engine metadata
-├── docs/                      # Design notes, mobile/Blender verification, improvement plan
+├── docs/                      # Design notes, mobile verification, improvement plan
 ├── fonts/                     # Self-hosted typefaces and mobile font instances
 ├── assets/
 │   ├── icons/                 # Favicons and app icons
 │   ├── logos/                 # Branding, technology, and certification marks
-│   ├── images/                # Portraits, projects, education; archive/ and exports/
-│   │                          # hold source files and are not deployed
-│   └── videos/unreal-engine/  # Optimized project previews
+│   └── images/                # Portraits, projects, education; archive/ and exports/
+│                              # hold source files and are not deployed
 └── tests/                     # Interaction tests and optional browser checks
 ```
 
@@ -146,11 +136,6 @@ Further documentation:
 - [Improvement plan and progress log](docs/PORTFOLIO-100-PLAN.md)
 - [Design decisions and project artwork](docs/DESIGN-REFINEMENT.md)
 - [Mobile refinements and browser verification](docs/MOBILE-REFINEMENT.md)
-- [Video encoding and delivery](assets/videos/unreal-engine/README.md)
-- [Unreal Engine cover artwork](assets/images/projects/unreal-engine/ARTWORK.md)
-- [Blender showcase and browser verification](docs/BLENDER-WORK.md)
-- [Original GLBs and measured statistics](assets/models/blender/README.md)
-- [Blender preview artwork](assets/images/projects/blender/ARTWORK.md)
 - [Mobile font instances](fonts/MOBILE-FONTS.md)
 - [Self-hosted Google Fonts and licence](fonts/GOOGLE-FONTS.md)
 
@@ -160,14 +145,13 @@ Check that the page source builds, then run the interaction tests with Node.js:
 
 ```bash
 node build.mjs --check
-node --test --test-isolation=none tests/mobile-menu.test.cjs tests/unreal-projects.test.cjs
+node --test --test-isolation=none tests/*.test.cjs
 ```
 
-These cover navigation focus, scroll locking, keyboard behavior, deferred media
-loading, format selection, playback errors, and language updates.
+These cover navigation focus, scroll locking, keyboard behavior, and language updates.
 
 Optional Playwright checks capture each section and inspect overflow, touch
-targets, dialogs, and video playback. The mobile review includes the iPhone 14
+targets, and dialogs. The mobile review includes the iPhone 14
 Pro Max portrait viewport, smaller phone widths, English/Japanese, and both
 themes. Desktop regression checks compare screenshots and element layout at
 1024, 1440, and 1920px. See the [verification instructions](docs/MOBILE-REFINEMENT.md#run-the-optional-browser-checks).

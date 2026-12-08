@@ -88,5 +88,5 @@ node tests/mobile-layout.browser.cjs
 `QA_URL` can override the default local server. Existing behavior checks:
 
 ```powershell
-node --test --test-isolation=none tests/mobile-menu.test.cjs tests/unreal-projects.test.cjs
+node --test --test-isolation=none tests/*.test.cjs
 ```

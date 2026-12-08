@@ -10,8 +10,6 @@ const base = process.env.QA_URL || 'http://127.0.0.1:4173/';
 const sections = [
   ['01-hero','#home'], ['02-selected-work','#work'],
   ['03-finance','.pw-app'], ['04-salary','.pw-app:nth-of-type(3)'],
-  ['07-unreal','#unreal-projects'], ['08-warehouse','.ue-card:last-child'],
-  ['08b-blender','#blender-work'], ['08c-robot-arm','.bw-card:nth-child(2)'],
   ['09-about','#about-me'], ['10-experience','.xp-item'],
   ['11-language-intro','.lang-cred'], ['12-jlpt','.lc-card'],
   ['13-jlpt-details','.lc-card .lc-tiles'], ['14-jlpt-capabilities','.lc-card .lc-perf'],
@@ -48,7 +46,6 @@ async function phone(browser, width, height, theme, lang, fullReview) {
   const dir=path.join(output,id); fs.mkdirSync(dir,{recursive:true});
   const {page,errors}=await load(browser,width,height,theme,lang);
   const captures=[];
-  assert.equal(await page.locator('.ue-card video[src]').count(),0,'Videos must not download before interaction');
   const review=fullReview ? sections : sections.filter(([name])=>['01-hero','03-finance','10-experience','12-jlpt','15-toeic','20-college','23-contact-form','24-footer'].includes(name));
   for(const [name,selector] of review) {
     const el=page.locator(selector).first();
@@ -67,7 +64,7 @@ async function phone(browser, width, height, theme, lang, fullReview) {
   // Text must remain readable, and essential controls must be finger-sized.
   assert.equal(await page.locator('.pw-app .pw-desc').first().evaluate(el=>getComputedStyle(el).fontSize),'16px');
   assert.equal(await page.locator('.cf-field input').first().evaluate(el=>getComputedStyle(el).fontSize),'16px');
-  for(const selector of ['.pw-fbtn','.cf-topic','.cf-submit','.ue-toggle','.cred-btn','#mobileMenuTrigger']) {
+  for(const selector of ['.pw-fbtn','.cf-topic','.cf-submit','.cred-btn','#mobileMenuTrigger']) {
     const heights=await page.locator(selector).evaluateAll(els=>els.map(el=>el.getBoundingClientRect().height));
     assert.ok(heights.every(h=>h>=44),`${id}/${selector}: minimum 44px target`);
   }
@@ -122,16 +119,8 @@ async function interactions(browser) {
   assert.equal(await page.evaluate(()=>scrollY),before,'Photo viewer locks background scrolling');
   await page.screenshot({path:path.join(dir,'school-photo-dialog.png')});
   await page.locator('.image-modal-close').click();
-  await scrollTo(page,page.locator('.ue-card'));
-  await page.locator('.ue-toggle').first().click();
-  await page.waitForFunction(()=>document.querySelector('.ue-card').classList.contains('is-ready') && document.querySelector('.ue-card video').currentTime>1,null,{timeout:15000});
-  await page.waitForTimeout(350);
-  assert.equal(await page.locator('.ue-card video').first().evaluate(el=>el.controls),true);
-  await page.screenshot({path:path.join(dir,'video-player.png')});
-  await page.locator('.ue-toggle').first().click();
-  assert.equal(await page.locator('.ue-card video').first().evaluate(el=>el.paused),true);
   assert.deepEqual(errors,[]);
-  report.interactions=['Language switch','Theme switch','Menu anchor clearance','Project filters','Sticky project close','Photo scroll lock','Video play/close'];
+  report.interactions=['Language switch','Theme switch','Menu anchor clearance','Project filters','Sticky project close','Photo scroll lock'];
   await page.close(); console.log('PASS mobile interactions');
 }
 async function desktop(browser,width,theme) {

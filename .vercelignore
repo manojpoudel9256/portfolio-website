@@ -8,7 +8,6 @@ README.md
 
 # Tests and maintenance scripts
 tests/
-assets/models/blender/audit_metadata.py
 
 # Source-only images that no page uses (originals, old versions, 4K exports, README screenshot)
 assets/images/archive/

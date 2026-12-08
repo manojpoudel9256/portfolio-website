@@ -141,7 +141,7 @@ document.querySelectorAll('.top-nav a[href^="#"], .hero a[href^="#"]').forEach(a
 // Desktop only (phones keep content static while swiping) and never under
 // reduced motion. Elements already on screen at load are left untouched.
 window.__motion.then(function () {
-    const CARDS = ".pw-card, .ue-card, .bw-card, .xp-item, .lc-card, .cred-card, .edu-card, .fg-card, .contact-card";
+    const CARDS = ".pw-card, .xp-item, .lc-card, .cred-card, .edu-card, .fg-card, .contact-card";
     const HEADINGS = ".pw-title, #ue-title, .bw-title, .section-title, .lc-title, .cert-title, .fg-title, .cl-headline";
     const below = el => el.getBoundingClientRect().top > window.innerHeight;
     gsap.matchMedia().add("(min-width: 769px) and (prefers-reduced-motion: no-preference)", () => {

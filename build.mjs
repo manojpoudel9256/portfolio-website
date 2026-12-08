@@ -25,8 +25,7 @@ const MARKER = /^([ \t]*)(?:<!--|\/\*)\s*@include(-raw)?\s+(\S+)\s*(?:-->|\*\/)\
 // Not part of the public site.
 const SKIP = new Set(['src', 'dist', 'docs', 'tests', 'node_modules', '.git', '.github', '.vercel',
   'build.mjs', 'vercel.json', '.vercelignore', '.gitignore', '.gitattributes']);
-const SKIP_PATHS = new Set(['assets/images/archive', 'assets/images/exports', 'assets/images/documentation',
-  'assets/models/blender/audit_metadata.py']);
+const SKIP_PATHS = new Set(['assets/images/archive', 'assets/images/exports', 'assets/images/documentation']);
 
 function expand(file, stack = []) {
   const rel = path.relative(SRC, file).replaceAll(path.sep, '/');
