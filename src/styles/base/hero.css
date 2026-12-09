@@ -286,13 +286,12 @@ html[data-theme="dark"] .hx-num {
    html.hero-wait (set before first paint, motion allowed only) holds the
    elements back until then; a timeout in theme-init.js guarantees release. */
 @media (prefers-reduced-motion: no-preference) {
-    html.hero-wait :is(.hero-portrait, .hero-eyebrow, .hero-hi, .hero-actions, .hero-focus-label, .hero-expertise li, .hero-techstrip) {
+    html.hero-wait :is(.hero-portrait, .hero-eyebrow, .hero-actions, .hero-focus-label, .hero-expertise li, .hero-techstrip) {
         opacity: 0;
     }
 
     html.hero-play .hero-portrait { animation: heroRise 780ms var(--ease-out) both; --rise: 28px; }
     html.hero-play .hero-eyebrow { animation: heroRise var(--dur-reveal) var(--ease-out) 140ms both; }
-    html.hero-play .hero-hi { animation: heroWipe 700ms var(--ease-out) 200ms both; }
     html.hero-play .hero-actions { animation: heroRise var(--dur-reveal) var(--ease-out) 330ms both; }
     html.hero-play .hero-focus-label { animation: heroRise var(--dur-reveal) var(--ease-out) 260ms both; }
     html.hero-play .hero-expertise li { animation: heroRise var(--dur-reveal) var(--ease-out) both; --rise: 10px; }
@@ -313,21 +312,6 @@ html[data-theme="dark"] .hx-num {
     to {
         opacity: 1;
         translate: 0 0;
-    }
-}
-
-/* the statement is revealed top-down like a wipe, read as one phrase */
-@keyframes heroWipe {
-    from {
-        opacity: 0;
-        translate: 0 10px;
-        clip-path: inset(0 0 100% 0);
-    }
-
-    to {
-        opacity: 1;
-        translate: 0 0;
-        clip-path: inset(0 0 0 0);
     }
 }
 
