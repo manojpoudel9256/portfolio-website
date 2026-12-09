@@ -137,18 +137,15 @@ document.querySelectorAll('.top-nav a[href^="#"], .hero a[href^="#"]').forEach(a
 })();
 
 // SCROLL REVEALS — one motion language (docs/MOTION-PLAN.md): cards rise 24px
-// and fade in small batches; section headings reveal top-down from a mask line.
+// and fade in small batches. Section titles stay static.
 // Desktop only (phones keep content static while swiping) and never under
 // reduced motion. Elements already on screen at load are left untouched.
 window.__motion.then(function () {
     const CARDS = ".pw-card, .xp-item, .lc-card, .cred-card, .edu-card, .fg-card, .contact-card";
-    const HEADINGS = ".pw-title, #ue-title, .bw-title, .section-title, .lc-title, .cert-title, .fg-title, .cl-headline";
     const below = el => el.getBoundingClientRect().top > window.innerHeight;
     gsap.matchMedia().add("(min-width: 769px) and (prefers-reduced-motion: no-preference)", () => {
         const cards = gsap.utils.toArray(CARDS).filter(below);
-        const heads = gsap.utils.toArray(HEADINGS).filter(below);
         gsap.set(cards, { opacity: 0, y: 24 });
-        gsap.set(heads, { clipPath: "inset(0 0 100% 0)", y: 16 });
         ScrollTrigger.batch(cards, {
             start: "top 88%", once: true,
             onEnter: batch => gsap.to(batch, {
@@ -156,15 +153,8 @@ window.__motion.then(function () {
                 overwrite: true, clearProps: "opacity,transform"
             })
         });
-        ScrollTrigger.batch(heads, {
-            start: "top 90%", once: true,
-            onEnter: batch => gsap.to(batch, {
-                clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.7, ease: "power3.out", stagger: 0.08,
-                overwrite: true, clearProps: "clipPath,transform"
-            })
-        });
         // leaving the breakpoint (resize to phone / reduced motion on) shows everything
-        return () => gsap.set([...cards, ...heads], { clearProps: "opacity,transform,clipPath" });
+        return () => gsap.set(cards, { clearProps: "opacity,transform" });
     });
 });
 
